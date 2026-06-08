@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 3 Años, Nini</title>
+    <style>
+        /* Diseño Equilibrado, Cálido y Romántico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cinzel', 'Didot', 'Noto Serif', 'Georgia', serif;
+        }
+
+        body {
+            /* Degradado balanceado: romántico pero sutil y suave a la vista */
+            background: linear-gradient(135deg, #fbc5d1 0%, #f3e7e9 50%, #e3eeff 100%);
+            color: #4a4a4a;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            padding-bottom: 120px;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes subtlePulse {
+            0% { transform: scale(1); opacity: 0.97; }
+            50% { transform: scale(1.01); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.97; }
+        }
+
+        @keyframes pulseMusic {
+            0% { transform: scale(1); box-shadow: 0 8px 20px rgba(201, 74, 101, 0.2); }
+            50% { transform: scale(1.06); box-shadow: 0 12px 25px rgba(201, 74, 101, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 8px 20px rgba(201, 74, 101, 0.2); }
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 45px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            position: relative;
+        }
+
+        .music-circle-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #c94a65;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            animation: pulseMusic 3s ease-in-out infinite;
+        }
+
+        .music-circle-btn:active {
+            transform: scale(0.93);
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 400;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: #7e7e82;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Ajuste de Foto Principal */
+        .main-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.05);
+            animation: subtlePulse 8s ease-in-out infinite;
+        }
+
+        .counter-box {
+            background: #fff5f6;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(201, 74, 101, 0.1);
+        }
+
+        .counter-title {
+            font-weight: 400;
+            color: #8a8a8f;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        #contador {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #2c2c2c;
+            letter-spacing: 1px;
+        }
+
+        .carta {
+            text-align: left;
+            line-height: 1.9;
+            color: #4a4a4a;
+            margin-bottom: 40px;
+            font-size: 0.98rem;
+        }
+
+        .carta p {
+            margin-bottom: 25px;
+        }
+
+        .carta .seccion-titulo {
+            font-weight: 400;
+            color: #c94a65;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 1.5px solid #fceef1;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title-sticker {
+            font-size: 1.3rem;
+            display: inline-block;
+            opacity: 0.85;
+        }
+
+        .btn-sorpresa {
+            background: #c94a65;
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 0.85rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(201, 74, 101, 0.15);
+        }
+
+        .btn-sorpresa:active {
+            background: #ab3a52;
+            transform: scale(0.98);
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.75rem;
+            color: #a1a1aa;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="music-circle-btn" id="musicBtn" onclick="toggleMusica()">
+        <span id="musicIcon">🎵</span>
+    </button>
+
+    <audio id="bgMusic" src="https://files.catbox.moe/kczkdg.mp3" loop preload="auto"></audio>
+
+    <div class="container">
+        
+        <h1>¡Felices 3 Años! <span style="font-size: 1.6rem; opacity: 0.9;">🐻‍❄️❤️🐻</span></h1>
+        <p class="subtitle">Para Nini, el lienzo más hermoso de mi vida</p>
+
+        <!-- Link directo de Catbox agregado con éxito -->
+        <img src="https://files.catbox.moe/zoj12r.jpg" alt="Nini y yo" class="main-photo">
+
+        <div class="counter-box">
+            <div class="counter-title">El tiempo se detuvo contigo hace</div>
+            <div id="contador">Cargando fragmentos de nuestra historia...</div>
+        </div>
+
+        <div class="carta">
+            <p>Hola Nini, mi amor,</p>
+            
+            <p>Hoy no es un día cualquiera, hoy se cumplen exactamente tres años desde que tomamos la decisión de entrelazar nuestros caminos. Miro hacia atrás, al 9 de junio de 2023, y me parece increíble ver todo lo que hemos construido, las tormentas que hemos superado y, sobre todo, la forma tan inmensa en la que mi amor por ti ha crecido día con día.</p>
+            
+            <div class="seccion-titulo">
+                <span class="title-sticker">✨🥰</span> El inicio de todo
+            </div>
+            <p>Parece que fue ayer cuando todo comenzó. Desde esos primeros mensajes, esas risas compartidas y las canciones que se convirtieron en la banda sonora de nuestras vidas, supe que eras alguien completamente diferente. Te convertiste en mi espacio seguro, en el refugio al que siempre quiero volver sin importar qué tan difícil o caótico sea el mundo exterior. Estar a tu lado es sinónimo de paz, felicidad y autenticidad.</p>
+
+            <div class="seccion-titulo">
+                <span class="title-sticker">🧸💋</span> Lo que amo de nosotros
+            </div>
+            <p>Amo la complicidad que tenemos, la forma en la que nos entendemos con solo mirarnos, las bromas internas que solo nosotros comprendemos y el apoyo incondicional que me brindas en cada paso que doy. Gracias por enseñarme lo que realmente significa amar de forma sincera, por cuidarme, por tener esa paciencia infinita y por recordarme lo valioso que es compartir la vida con alguien que saca la mejor versión de mí.</p>
+            
+            <p>Cada pequeña memoria a tu lado, cada foto que compartimos, cada risa descontrolada y cada palabra de aliento se han quedado grabadas en mi mente como el tesoro más grande que poseo. No cambiaría absolutamente nada de nuestra historia, porque cada detalle nos ha traído hasta este momento exacto.</p>
+
+            <div class="seccion-titulo">
+                <span class="title-sticker">🌹💍</span> Nuestro futuro
+            </div>
+            <p>Tres años se dicen rápido, pero vivirlos a tu lado ha sido la experiencia más maravillosa de mi vida. Sé que el futuro tiene preparadas muchísimas cosas para nosotros, metas que cumplir, lugares por descubrir y más momentos que festejar. Me emociona profundamente saber que seguiré caminando de tu mano, afrontando lo que venga y celebrando cada logro juntos.</p>
+            
+            <p>Eres, sin duda alguna, mi persona favorita en todo el universo. Gracias por estos 36 meses de pura magia, amor y felicidad absoluta. ¡Felices tres años, mi vida! Por muchísimos capítulos más en este hermoso libro que estamos escribiendo juntos.</p>
+            
+            <p>Con todo mi amor eterno e infinito,<br><strong>Ale</strong></p>
+        </div>
+
+        <button class="btn-sorpresa" onclick="mostrarSorpresa()">Un último detalle 💕</button>
+
+        <footer>Hecho con amor por Ale para Nini • 2026</footer>
+    </div>
+
+    <script>
+        const fechaInicio = new Date(2023, 5, 9, 0, 0, 0); 
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const diferencia = ahora - fechaInicio;
+
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            document.getElementById('contador').innerHTML = 
+                `${dias}d  •  ${horas}h  •  ${minutos}m  •  ${segundos}s`;
+        }
+
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        const musica = document.getElementById('bgMusic');
+        const botonMusica = document.getElementById('musicBtn');
+        const iconoMusica = document.getElementById('musicIcon');
+
+        function toggleMusica() {
+            if (musica.paused) {
+                musica.play().then(() => {
+                    iconoMusica.innerHTML = "⏸️";
+                    botonMusica.style.animation = "none"; 
+                    botonMusica.style.background = "#ab3a52";
+                }).catch(err => {
+                    alert("Espera un instante a que cargue la música y presiona de nuevo.");
+                    console.log(err);
+                });
+            } else {
+                musica.pause();
+                iconoMusica.innerHTML = "🎵";
+                botonMusica.style.animation = "pulseMusic 3s ease-in-out infinite"; 
+                botonMusica.style.background = "#c94a65";
+            }
+        }
+
+        function mostrarSorpresa() {
+            alert("✨ Eres el color que le dio sentido a todo mi mundo gris. Gracias por estos 3 años perfectos de pura Química Mayor. ¡Te amo con todo mi ser, Nini! 💖");
+        }
+    </script>
+</body>
+</html>
